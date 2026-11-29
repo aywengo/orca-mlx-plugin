@@ -137,6 +137,7 @@ export default function Panel() {
       >
         <ConnectionCard />
       </Collapsible>
+      <UsageCharts />
       {read(jobs)
         .filter((job) => job.state === 'running')
         .map((job) => (
@@ -149,15 +150,12 @@ export default function Panel() {
           <Text>{read(notice)}</Text>
         </Callout>
       ) : null}
-      <Tabs label="oMLX sections" value={read(tab)} onChange={(value) => openTab(value)}>
+      <Tabs label="oMLX sections" value={section()} onChange={(value) => openTab(value)}>
         <Tab value="models" label="Models">
           <ModelsTab />
         </Tab>
         <Tab value="running" label="Running">
           <RunningTab />
-        </Tab>
-        <Tab value="pulses" label="Pulses">
-          <PulsesTab />
         </Tab>
         <Tab value="settings" label="Settings">
           <SettingsTab />
@@ -457,7 +455,12 @@ function RunningTab() {
   )
 }
 
-function PulsesTab() {
+function section(): string {
+  const value = read(tab)
+  return value === 'pulses' ? 'models' : value
+}
+
+function UsageCharts() {
   const current = read(activity)
   const catalog = read(models)
   const samples = read(history)
@@ -492,20 +495,6 @@ function PulsesTab() {
           </Text>
         </Row>
         <UsageBar value={memoryNow} />
-        <Row gap="sm" wrap>
-          <Text size="xs" tone="success">
-            under 40%
-          </Text>
-          <Text size="xs" tone="accent">
-            under 65%
-          </Text>
-          <Text size="xs" tone="warning">
-            under 85%
-          </Text>
-          <Text size="xs" tone="danger">
-            85% and up
-          </Text>
-        </Row>
         {latest && oldest ? (
           <Stack gap="xs">
             <Box direction="row" width="100%" height={28} radius="sm" background="muted" align="end">

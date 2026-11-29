@@ -4,19 +4,19 @@
   "execution": "trusted-worker",
   "id": "omlx",
   "name": "oMLX",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Manage one or more oMLX servers from Orca’s sidebar: named connections with per-server API keys in encrypted secrets, load and unload models, watch memory and live requests, edit base settings, and restart without leaving your workspace.",
   "homepage": "https://github.com/aywengo/orca-mlx-plugin",
   "repository": "https://github.com/aywengo/orca-mlx-plugin",
   "license": "MIT",
   "engines": {
-    "orca": ">=1.4.248"
+    "orca": ">=1.4.274"
   },
   "pluginApi": 1,
   "icon": "assets/icon.png",
   "cover": {
     "path": "assets/cover.png",
-    "alt": "oMLX open in Orca’s sidebar beside the editor, showing memory, loaded models, and generation speed on the Pulses tab"
+    "alt": "oMLX open in Orca’s sidebar beside the editor, with memory and loaded models under the folded connection"
   },
   "screenshots": [
     {
@@ -26,8 +26,8 @@
     },
     {
       "path": "assets/screenshot-pulses.png",
-      "alt": "oMLX Pulses tab with memory meter, request stats, and tokens per second",
-      "caption": "Watch memory, catalog mix, and live tokens per second"
+      "alt": "oMLX memory meter, loaded model, and catalog mix under the folded connection",
+      "caption": "Memory, speed, and the catalog stay visible when the connection is folded"
     },
     {
       "path": "assets/screenshot-running.png",
@@ -46,7 +46,11 @@
       {
         "id": "manager",
         "title": "oMLX",
-        "icon": "bot",
+        "icon": {
+          "path": "M 6.15 8.3 C 8.44 8.3 10.3 10.16 10.3 12.45 C 10.3 14.74 8.44 16.6 6.15 16.6 C 3.86 16.6 2 14.74 2 12.45 C 2 10.16 3.86 8.3 6.15 8.3 Z M 6.15 10.3 C 4.96 10.3 4 11.26 4 12.45 C 4 13.64 4.96 14.6 6.15 14.6 C 7.34 14.6 8.3 13.64 8.3 12.45 C 8.3 11.26 7.34 10.3 6.15 10.3 Z M 11.15 5.3 L 13.45 5.3 L 16.9 11.15 L 20.35 5.3 L 22.65 5.3 L 22.65 16.6 L 20.35 16.6 L 20.35 9.55 L 16.9 14.55 L 13.45 9.55 L 13.45 16.6 L 11.15 16.6 Z M 2.4 18.85 H 21.6 V 21.15 H 2.4 Z",
+          "viewBox": "0 0 24 24",
+          "mode": "fill"
+        },
         "entry": "src/panel.tsx",
         "ui": "components"
       }
@@ -66,7 +70,6 @@
       {
         "id": "loads",
         "text": "oMLX",
-        "icon": "bot",
         "tooltip": "oMLX loaded models"
       }
     ]

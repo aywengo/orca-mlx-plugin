@@ -24,7 +24,7 @@ Downloads, quantization, and benchmarks are not in this version. Pairing a helpe
 
 ## Requirements
 
-- Orca `1.4.248` or newer, desktop app.
+- Orca `1.4.274` or newer, desktop app.
 - An oMLX server. The admin routes accept the main API key as `Authorization: Bearer`. Sub-keys can load a model, and are rejected by the other admin routes.
 
 On a machine whose secret store reports `unavailable`, the plugin will not fall back to a plaintext setting. Save the key on a machine with an OS keychain (macOS does).
