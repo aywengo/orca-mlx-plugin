@@ -4,6 +4,7 @@ import { once } from 'node:events'
 import test from 'node:test'
 import {
   acceleratorBody,
+  activityFromResponse,
   assertApiKey,
   baseSettingsFromResponse,
   candidatesFromResponse,
@@ -102,6 +103,36 @@ test('prefill accelerator settings parse and turn off with null', () => {
   })
   assert.equal(helpers[0]?.layersFit, 21)
   assert.throws(() => acceleratorBody('bad id', 1), (error: unknown) => error instanceof OmlxError)
+})
+
+test('MarkItDown is left out of the catalog and of loaded activity', () => {
+  const models = modelsFromResponse({
+    models: [
+      { id: 'Qwen', display_name: 'Qwen', loaded: true },
+      { id: 'MarkItDown', display_name: 'MarkItDown', loaded: true, virtual: true, is_loading: false },
+      { id: 'tools/markitdown', display_name: 'Converter', loaded: true }
+    ]
+  })
+  assert.deepEqual(
+    models.map((model) => model.id),
+    ['Qwen']
+  )
+  assert.equal(models.filter((model) => model.loaded).length, 1)
+
+  const activity = activityFromResponse({
+    active_models: {
+      models: [
+        { id: 'Qwen', active_requests: 0, waiting_requests: 0 },
+        { id: 'MarkItDown', active_requests: 1, waiting_requests: 2, estimated_size: 100 }
+      ],
+      model_memory_used: 1024,
+      model_memory_max: 2048
+    }
+  })
+  assert.deepEqual(
+    activity.models.map((model) => model.id),
+    ['Qwen']
+  )
 })
 
 test('blank idle timeout disables it and a custom memory tier needs a ceiling', () => {

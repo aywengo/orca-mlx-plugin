@@ -264,6 +264,7 @@ export function modelsFromResponse(body: unknown): ModelSummary[] {
   for (const entry of list) {
     const record = asRecord(entry)
     if (!record || typeof record.id !== 'string' || record.id.length === 0) continue
+    if (isMarkItDown(record.id, typeof record.display_name === 'string' ? record.display_name : '')) continue
     models.push({
       id: record.id,
       displayName: typeof record.display_name === 'string' && record.display_name ? record.display_name : record.id,
@@ -591,6 +592,7 @@ function clip(value: string): string {
 function activityModel(value: unknown): ActivityModel | null {
   const record = asRecord(value)
   if (!record || typeof record.id !== 'string' || record.id.length === 0) return null
+  if (isMarkItDown(record.id)) return null
   const requests: ActivityRequest[] = []
   pushRows(requests, record.waiting, 'waiting', 'Queued')
   pushRows(requests, record.prefilling, 'prefilling', 'Prefill')
@@ -670,6 +672,17 @@ function helperSuffix(record: Record<string, unknown>): string {
 
 function textField(value: unknown): string {
   return typeof value === 'string' && value.trim() ? value.trim() : ''
+}
+
+// oMLX always lists the built-in MarkItDown converter as a loaded model.
+// It is not a model the user loaded, so it stays out of lists and counts.
+function isMarkItDown(id: string, displayName = ''): boolean {
+  return [id, displayName].some((name) => modelLeaf(name) === 'markitdown')
+}
+
+function modelLeaf(name: string): string {
+  const leaf = name.trim().replace(/\\/g, '/').split('/').pop() ?? ''
+  return leaf.toLowerCase()
 }
 
 function bytesOf(record: Record<string, unknown>): number {
